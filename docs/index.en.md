@@ -10,6 +10,19 @@ pip install chatgh
 pip install -e ".[dev]"
 ```
 
+## Check whether a PR reached the default branch
+
+With GitHub access configured, try these two read-only queries on TermCap PR #5. The first returns the default branch. The second shows the target branch and merge time.
+
+![ChatGH shows master as the default branch and a merge timestamp for PR #5 targeting master](assets/examples/check-merge.gif)
+
+```bash
+chatgh repo view ChatArch/TermCap --json full_name,default_branch,visibility
+chatgh pr view 5 --repo ChatArch/TermCap --json number,base,state,merged_at
+```
+
+A PR can be closed without being merged. Here `merged_at` has a timestamp and both `base` and `default_branch` are `master`, confirming the merge into the default branch.
+
 ## Configuration Model
 
 Default behavior:
