@@ -10,6 +10,19 @@ pip install chatgh
 pip install -e ".[dev]"
 ```
 
+## 确认 PR 是否合入默认分支
+
+配置好 GitHub 访问权限后，用公开的 TermCap PR #5 试一下。第一条命令查默认分支，第二条查 PR 的目标分支和合并时间。
+
+![ChatGH 显示 TermCap 默认分支为 master，PR #5 的目标分支为 master 且有合并时间](assets/examples/check-merge.gif)
+
+```bash
+chatgh repo view ChatArch/TermCap --json full_name,default_branch,visibility
+chatgh pr view 5 --repo ChatArch/TermCap --json number,base,state,merged_at
+```
+
+`closed` 也可能表示 PR 被直接关闭。录屏里 `merged_at` 有时间戳，且 `base` 和 `default_branch` 都是 `master`，说明这次 PR 已合入默认分支。
+
 ## 配置模型
 
 默认行为：
